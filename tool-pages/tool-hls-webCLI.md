@@ -9,8 +9,8 @@ version: "unversioned"
 live: "https://hls.webcli.app/"
 repo: "https://github.com/tejaswigowda/hls-webCLI"
 licence: "GPL-3.0"
-agent: false
-boundary: "No servers, no accounts, no uploads: your video is decoded and encoded in your browser, and nothing leaves it until you press Publish."
+agent: true
+boundary: "Your video is processed locally. GitHub reads reveal only the repository; media is sent only after explicit Publish."
 measured: partial
 details: |
   {
@@ -24,15 +24,32 @@ details: |
       }
     },
     "state": "working",
-    "limits": "Publishing is a commit to your repository, so it is egress, and it is yours to start. H.264 only; variable-frame-rate and rotated files are refused by name.",
+    "limits": "URL runs only list repositories with GET requests. Preparing remains local; publishing still requires explicit confirmation. Upload preparation accepts H.264 and refuses variable-frame-rate or rotated files.",
     "gates": "https://github.com/tejaswigowda/hls-webCLI#tests-and-gates",
     "egress": "user-initiated",
     "fetches": null,
     "fetches_optional": [],
     "deterministic": "unverified",
-    "params": [],
-    "result": null,
-    "testids": [],
+    "params": [
+      {
+        "name": "run",
+        "required": true,
+        "repeatable": false,
+        "values": ["library"],
+        "description": "List the repository's HLS streams without writing."
+      },
+      {
+        "name": "repo",
+        "required": true,
+        "repeatable": false,
+        "description": "GitHub repository URL or owner/name shorthand."
+      }
+    ],
+    "result": {
+      "handle": "window.__webcli_result",
+      "shape": "{ ok, op: 'library', artifact: { mime: 'application/json', name, size, dataUrl } | null, error: string | null, meta: { tool, repo, branch, commit, streamCount, truncated } }"
+    },
+    "testids": ["library-status", "library-result", "ledger"],
     "source_status": "public",
     "kind": "artifact"
   }
