@@ -5,12 +5,12 @@ status: published
 noindex: true
 kind: tool
 id: "rtc-webCLI"
-version: "0.3.0"
+version: "0.3.1"
 live: "https://tejaswigowda.com/rtc-webCLI/"
 repo: "https://github.com/tejaswigowda/rtc-webCLI"
 licence: "GPL-3.0-only"
-agent: false
-boundary: "A call has to send. Your media goes to the other people in the room, and the introduction relays and a STUN server are contacted to set that up."
+agent: true
+boundary: "A call has to send. The URL run creates an invite only: it does not join, acquire media, or contact relays or STUN."
 measured: partial
 details: |
   {
@@ -25,7 +25,7 @@ details: |
       }
     },
     "state": "early",
-    "limits": "v0.3.0 (protocol 3) has not yet been run on real devices. The latest recorded device run was on v0.2.0: two runs passed and one failed on one home Wi-Fi network.",
+    "limits": "v0.3.1 (protocol 3) has not yet been run on real devices. The latest recorded device run was on v0.2.0: two runs passed and one failed on one home Wi-Fi network.",
     "gates": null,
     "egress": "user-initiated media to peers; signaling through relays and STUN",
     "fetches": [
@@ -34,9 +34,14 @@ details: |
     ],
     "fetches_optional": [],
     "deterministic": "unverified",
-    "params": [],
-    "result": null,
-    "testids": [],
+    "params": [
+      {"name": "run", "kind": "enum", "required": true, "description": "Use invite to create a creator invite locally. Unsupported operations return an explicit error."}
+    ],
+    "result": {
+      "handle": "rtc-invite.txt",
+      "shape": "text/plain invite URL artifact; window.__webcli_result with roomJoined=false and mediaAcquired=false"
+    },
+    "testids": ["RTC URL run creates a text invite artifact", "RTC URL run makes no relay or STUN connection", "Unsupported RTC URL runs fail without joining"],
     "source_status": "public"
   }
 ---
