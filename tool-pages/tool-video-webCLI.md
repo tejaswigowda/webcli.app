@@ -5,11 +5,11 @@ status: published
 noindex: true
 kind: tool
 id: "video-webCLI"
-version: "0.1.0"
+version: "0.2.0"
 live: "https://video.webcli.app/"
 repo: "https://github.com/tejaswigowda/video-webCLI"
 licence: "UNLICENSED"
-agent: false
+agent: true
 boundary: "A local-first iMovie-style editor that records, trims, captions and exports video without uploading it."
 measured: partial
 details: |
@@ -28,15 +28,20 @@ details: |
       }
     },
     "state": "early",
-    "limits": "Capture is an explicit browser permission. Export determinism is not guaranteed across browser builds or hardware. No run= surface yet.",
+    "limits": "Capture is an explicit browser permission. Export determinism is not guaranteed across browser builds or hardware. The URL run exports the current OTIO project only and never starts capture.",
     "gates": null,
     "egress": "none",
     "fetches": [],
     "fetches_optional": [],
     "deterministic": "unverified",
-    "params": [],
-    "result": null,
-    "testids": ["media-input", "start-button", "stop-button", "preview", "timeline-clips", "export-mp4"],
+    "params": [
+      {"name": "run", "kind": "enum", "required": true, "description": "Use project to return the current in-browser OTIO timeline. Unsupported operations return an explicit error."}
+    ],
+    "result": {
+      "handle": "timeline.otio",
+      "shape": "application/json OTIO project artifact; media sources are references rather than embedded bytes"
+    },
+    "testids": ["media-input", "start-button", "stop-button", "preview", "timeline-clips", "export-mp4", "URL run exports project without capture"],
     "source_status": "public",
     "kind": "artifact"
   }
