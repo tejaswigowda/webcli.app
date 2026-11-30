@@ -52,7 +52,7 @@ Method: blog-webCLI's cli/speed.mjs in headless Chrome: Slow 4G (1.6 Mbit/s down
 
 <h2 id="agents">For agents and scripts</h2>
 
-The tools are meant to be driven by a URL and to return an artifact; 14 of 15 (3mf, blog, chat, chess, drop, dub, ffmpeg, hls, look, magick, portrait, rig, rtc, video) have the `run=` surface today. [tools.json](tools.json) is the machine-readable index of this page: for each tool its origin, what it fetches and, where it has one, that surface (parameters, `window.__webcli_result`, test ids). Nothing here needs an account; the two tools that publish are the exception stated above.
+The tools are meant to be driven by a URL and to return an artifact; 15 of 15 (3mf, blog, chat, chess, drop, dub, ffmpeg, hls, look, magick, portrait, rig, rtc, video, whisper) have the `run=` surface today. [tools.json](tools.json) is the machine-readable index of this page: for each tool its origin, what it fetches and, where it has one, that surface (parameters, `window.__webcli_result`, test ids). Nothing here needs an account; the two tools that publish are the exception stated above.
 
 ```bash
 curl -s https://webcli.app/tools.json
