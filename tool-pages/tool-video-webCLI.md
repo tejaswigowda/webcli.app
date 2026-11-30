@@ -8,7 +8,7 @@ id: "video-webCLI"
 version: "0.2.0"
 live: "https://video.webcli.app/"
 repo: "https://github.com/tejaswigowda/video-webCLI"
-licence: "UNLICENSED"
+licence: "GPL-3.0-only"
 agent: true
 boundary: "A local-first iMovie-style editor that records, trims, captions and exports video without uploading it."
 measured: partial

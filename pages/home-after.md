@@ -85,7 +85,7 @@ Processing happens on your device. Loading can fetch code, models and input URLs
 - `portrait` (tool): GPL-3.0
 - `rig` (tool): GPL-3.0
 - `rtc` (tool): GPL-3.0-only
-- `video` (tool): UNLICENSED
+- `video` (tool): GPL-3.0-only
 - `whisper` (tool): GPL-3.0
 - `3DOM` (library): MIT
 - `only-connect` (library): GPL-3.0-only
